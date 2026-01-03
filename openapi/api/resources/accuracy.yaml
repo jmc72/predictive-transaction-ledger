@@ -1,0 +1,49 @@
+/api/accounts/{accountId}/accuracy:
+  get:
+    operationId: getPredictionAccuracy
+    tags: [ Accuracy ]
+    summary: Get prediction accuracy metrics
+    parameters:
+      - $ref: '../components/accounts.yaml#/AccountIdParam'
+    responses:
+      '200':
+        description: Prediction accuracy metrics
+        content:
+          application/json:
+            schema:
+              $ref: '../components/predictions.yaml#/AccuracyResponse'
+      '404':
+        description: Account not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/error.yaml#/ErrorResponse'
+
+/api/accounts/{accountId}/accuracy/verify:
+  post:
+    operationId: verifyPredictions
+    tags: [ Accuracy ]
+    parameters:
+      - $ref: '../components/accounts.yaml#/AccountIdParam'
+      - name: predictionId
+        in: query
+        description: Optional prediction id to verify
+        required: false
+        schema:
+          type: string
+          format: UUID
+    responses:
+      '200':
+        description: Verified predictions
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../components/predictions.yaml#/PredictionResponse'
+      '404':
+        description: Not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/error.yaml#/ErrorResponse'

@@ -1,0 +1,39 @@
+AccountRequest:
+  type: object
+  required:
+    - name
+  properties:
+    name:
+      type: string
+      minLength: 1
+      maxLength: 255
+      description: Account name
+      example: "Current Account"
+
+AccountResponse:
+  type: object
+  required:
+    - id
+    - name
+    - createdAt
+  properties:
+    id:
+      type: string
+      format: uuid
+      description: Account unique identifier
+    name:
+      type: string
+      description: Account name
+    createdAt:
+      type: string
+      format: date-time
+      description: Account creation timestamp
+
+AccountIdParam:
+  name: accountId
+  in: path
+  description: Account unique identifier
+  required: true
+  schema:
+    type: string
+    format: uuid

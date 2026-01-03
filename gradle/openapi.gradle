@@ -1,0 +1,45 @@
+apply plugin: 'org.openapi.generator'
+
+dependencies {
+    implementation project(':common')
+    implementation project(':openapi:models')
+    implementation project(':openapi:clients')
+
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'io.micrometer:micrometer-registry-prometheus:1.16.1'
+}
+
+openApiGenerate {
+    generatorName = 'spring'
+    inputSpec = project.ext.serviceInputSpec
+    outputDir = "$buildDir/generated"
+    apiPackage = project.ext.serviceApiPackage
+    modelPackage = 'com.jmc.rest.model'
+    globalProperties = [
+            apis  : '',
+            models: 'false'
+    ]
+    configOptions = [
+            interfaceOnly          : 'true',
+            useSpringBoot3         : 'true',
+            useTags                : 'true',
+            hideGenerationTimestamp: 'true',
+            skipDefaultInterface   : 'true',
+            generateBuilders       : "true",
+            addSuppressWarnings    : "true"
+    ]
+    typeMappings = openApiCurrencyTypeMapping
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir "$buildDir/generated/src/main/java"
+        }
+    }
+}
+
+compileJava.dependsOn tasks.openApiGenerate
+

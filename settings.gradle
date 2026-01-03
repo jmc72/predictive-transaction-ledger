@@ -1,0 +1,9 @@
+rootProject.name = 'ledger'
+
+include 'common'
+include 'openapi:clients'
+include 'openapi:models'
+include 'ledger-service'
+include 'prediction-service'
+include 'accuracy-service'
+include 'api-gateway'

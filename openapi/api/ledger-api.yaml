@@ -1,0 +1,20 @@
+openapi: 3.0.3
+info:
+  title: Predictive Transaction Ledger API
+  description: Core ledger service for accounts, transactions, and balances
+  version: 0.0.1
+
+servers:
+  - url: http://localhost:8081
+    description: Local development
+
+paths:
+  /api/accounts:
+    $ref: 'resources/accounts.yaml#/~1api~1accounts'
+  /api/accounts/{accountId}:
+    $ref: 'resources/accounts.yaml#/~1api~1accounts~1{accountId}'
+  /api/accounts/{accountId}/transactions:
+    $ref: 'resources/transactions.yaml#/~1api~1accounts~1{accountId}~1transactions'
+  /api/accounts/{accountId}/balance:
+    $ref: 'resources/balances.yaml#/~1api~1accounts~1{accountId}~1balance'
+

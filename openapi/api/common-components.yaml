@@ -1,0 +1,34 @@
+openapi: 3.0.3
+info:
+  title: Common Schemas
+  version: 0.0.1
+  description: Shared data models used across all services
+
+paths: { }
+
+components:
+  parameters:
+    AccountIdParam:
+      $ref: './components/accounts.yaml#/AccountIdParam'
+    PredictionIdParam:
+      $ref: './components/predictions.yaml#/PredictionIdParam'
+  schemas:
+    AccountRequest:
+      $ref: './components/accounts.yaml#/AccountRequest'
+    AccountResponse:
+      $ref: './components/accounts.yaml#/AccountResponse'
+    AccuracyResponse:
+      $ref: './components/predictions.yaml#/AccuracyResponse'
+    BalanceResponse:
+      $ref: './components/balances.yaml#/BalanceResponse'
+    ErrorResponse:
+      $ref: './components/error.yaml#/ErrorResponse'
+    PredictionRequest:
+      $ref: './components/predictions.yaml#/PredictionRequest'
+    PredictionResponse:
+      $ref: './components/predictions.yaml#/PredictionResponse'
+    TransactionRequest:
+      $ref: './components/transactions.yaml#/TransactionRequest'
+    TransactionResponse:
+      $ref: './components/transactions.yaml#/TransactionResponse'
+

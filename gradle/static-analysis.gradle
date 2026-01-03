@@ -1,0 +1,28 @@
+apply plugin: "pmd"
+apply plugin: "com.github.spotbugs"
+apply plugin: "checkstyle"
+
+pmd {
+    ignoreFailures = false
+    consoleOutput = true
+    reportsDir = file("$buildDir/reports/pmd")
+    sourceSets = [sourceSets.main, sourceSets.test]
+    toolVersion = "7.16.0"
+
+    ruleSetFiles = files("$rootDir/gradle/pmd/ruleset.xml")
+    ruleSets = []
+    incrementalAnalysis = true
+}
+
+spotbugs {
+    excludeFilter = file("$rootDir/gradle/spotbugs/excludeFilter.xml")
+}
+
+checkstyle {
+    configFile = file("${rootDir}/gradle/checkstyle/checkstyle.xml")
+    configProperties = ["checkstyle.header.file"      : file("${rootDir}/gradle/checkstyle/header.txt"),
+                        "checkstyle.suppressions.file": file("${rootDir}/gradle/checkstyle/suppressions.xml")]
+    showViolations = true
+    toolVersion = "8.45.1"
+    maxWarnings = 0
+}

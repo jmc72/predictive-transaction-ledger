@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: api-gateway
+
+server:
+  port: 8080
+
+services:
+  ledger:
+    url: ${LEDGER_SERVICE_URL:http://localhost:8081}
+  prediction:
+    url: ${PREDICTION_SERVICE_URL:http://localhost:8082}
+  accuracy:
+    url: ${ACCURACY_SERVICE_URL:http://localhost:8083}
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    displayRequestDuration: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.jmc.gateway: INFO
+    org.springframework.web.client: WARN

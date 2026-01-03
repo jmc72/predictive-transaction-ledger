@@ -1,0 +1,55 @@
+TransactionRequest:
+  type: object
+  required:
+    - transactionTimestamp
+    - amount
+    - type
+  properties:
+    transactionTimestamp:
+      type: string
+      format: date-time
+      description: When the transaction occurred
+      example: "2024-12-01T10:00:00Z"
+    amount:
+      type: number
+      format: float
+      description: Transaction amount (positive = credit, negative = debit)
+      example: 1500.00
+    description:
+      type: string
+      maxLength: 500
+      description: Transaction description
+      example: "December salary payment"
+
+TransactionResponse:
+  type: object
+  required:
+    - id
+    - accountId
+    - transactionTimestamp
+    - postedAt
+    - amount
+    - createdAt
+  properties:
+    id:
+      type: string
+      format: uuid
+    accountId:
+      type: string
+      format: uuid
+    transactionTimestamp:
+      type: string
+      format: date-time
+      description: When the transaction occurred
+    postedAt:
+      type: string
+      format: date-time
+      description: When the transaction was recorded
+    amount:
+      type: number
+      format: float
+    description:
+      type: string
+    createdAt:
+      type: string
+      format: date-time

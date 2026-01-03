@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: prediction-service
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/ledger}
+    username: ${DATABASE_USERNAME:ledger_user}
+    password: ${DATABASE_PASSWORD:ledger_pass}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+  liquibase:
+    change-log: classpath:db/rootChangelog.yaml
+    enabled: true
+
+server:
+  port: 8082
+
+services:
+  ledger:
+    url: ${LEDGER_SERVICE_URL:http://localhost:8081}
+
+logging:
+  level:
+    com.jmc.prediction: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+
+ledger-features:
+  prediction-test-mode: ${PREDICTION_TEST_MODE:false}

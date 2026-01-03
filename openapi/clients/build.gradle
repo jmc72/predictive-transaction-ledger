@@ -1,0 +1,91 @@
+import org.openapitools.generator.gradle.plugin.tasks.GenerateTask
+
+plugins {
+    id 'java-library'
+    id 'org.openapi.generator'
+}
+
+dependencies {
+    api project(':openapi:models')
+
+    api 'org.springframework.boot:spring-boot-starter-web'
+    api 'org.springframework:spring-web'
+
+    api 'org.openapitools:jackson-databind-nullable:0.2.6'
+    api 'com.google.code.findbugs:jsr305:3.0.2'
+    api 'io.swagger.core.v3:swagger-annotations:2.2.20'
+
+    api 'jakarta.annotation:jakarta.annotation-api:2.1.1'
+    api 'jakarta.validation:jakarta.validation-api'
+}
+
+def clientConfigOptions = [
+        library                : 'restclient',
+        dateLibrary            : 'java8',
+        useJakartaEe           : 'true',
+        hideGenerationTimestamp: 'true',
+        addSuppressWarnings    : 'true'
+]
+def apiOnlyOptions = [
+        models         : 'false',
+        apis           : '',
+        supportingFiles: ''
+]
+
+tasks.register('generateLedgerClient', GenerateTask) {
+    generatorName = 'java'
+    inputSpec = "$rootDir/openapi/api/ledger-api.yaml"
+    outputDir = "$buildDir/generated/ledger-client"
+    apiPackage = 'com.jmc.rest.client.ledger'
+    modelPackage = 'com.jmc.rest.model'
+    invokerPackage = 'com.jmc.rest.client.ledger.invoker'
+
+    globalProperties = apiOnlyOptions
+    configOptions = clientConfigOptions
+    typeMappings = openApiCurrencyTypeMapping
+}
+
+tasks.register('generatePredictionClient', GenerateTask) {
+    generatorName = 'java'
+    inputSpec = "$rootDir/openapi/api/prediction-api.yaml"
+    outputDir = "$buildDir/generated/prediction-client"
+    apiPackage = 'com.jmc.rest.client.prediction'
+    modelPackage = 'com.jmc.rest.model'
+    invokerPackage = 'com.jmc.rest.client.prediction.invoker'
+
+    globalProperties = apiOnlyOptions
+    configOptions = clientConfigOptions
+    typeMappings = openApiCurrencyTypeMapping
+}
+
+tasks.register('generateAccuracyClient', GenerateTask) {
+    generatorName = 'java'
+    inputSpec = "$rootDir/openapi/api/accuracy-api.yaml"
+    outputDir = "$buildDir/generated/accuracy-client"
+    apiPackage = 'com.jmc.rest.client.accuracy'
+    modelPackage = 'com.jmc.rest.model'
+    invokerPackage = 'com.jmc.rest.client.accuracy.invoker'
+
+    globalProperties = apiOnlyOptions
+    configOptions = clientConfigOptions
+    typeMappings = openApiCurrencyTypeMapping
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.remove('-Xlint:all')
+    options.warnings = false
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir "$buildDir/generated/ledger-client/src/main/java"
+            srcDir "$buildDir/generated/prediction-client/src/main/java"
+            srcDir "$buildDir/generated/accuracy-client/src/main/java"
+        }
+    }
+}
+
+compileJava.dependsOn tasks.generateLedgerClient,
+        tasks.generatePredictionClient,
+        tasks.generateAccuracyClient

@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: accuracy-service
+  namespace: ledger
+  labels:
+    app: accuracy-service
+spec:
+  selector:
+    app: accuracy-service
+  ports:
+    - port: 8083
+      targetPort: 8083
+      protocol: TCP
+      name: http
+  type: ClusterIP

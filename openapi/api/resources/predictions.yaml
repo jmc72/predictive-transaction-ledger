@@ -1,0 +1,114 @@
+/api/accounts/{accountId}/predictions:
+  get:
+    operationId: getPredictions
+    tags: [ Predictions ]
+    parameters:
+      - $ref: '../components/accounts.yaml#/AccountIdParam'
+    responses:
+      '200':
+        description: List of predictions
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../components/predictions.yaml#/PredictionResponse'
+      '404':
+        description: Account not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/error.yaml#/ErrorResponse'
+
+/api/accounts/{accountId}/predictions/{predictionId}:
+  get:
+    operationId: getPrediction
+    tags: [ Predictions ]
+    parameters:
+      - $ref: '../components/accounts.yaml#/AccountIdParam'
+      - $ref: '../components/predictions.yaml#/PredictionIdParam'
+    responses:
+      '200':
+        description: Get prediction
+        content:
+          application/json:
+            schema:
+              $ref: '../components/predictions.yaml#/PredictionResponse'
+      '404':
+        description: Prediction not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/error.yaml#/ErrorResponse'
+  put:
+    operationId: updatePrediction
+    tags: [ Predictions ]
+    parameters:
+      - $ref: '../components/accounts.yaml#/AccountIdParam'
+      - $ref: '../components/predictions.yaml#/PredictionIdParam'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/predictions.yaml#/PredictionRequest'
+    responses:
+      '200':
+        description: Prediction updated
+        content:
+          application/json:
+            schema:
+              $ref: '../components/predictions.yaml#/PredictionResponse'
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: '../components/error.yaml#/ErrorResponse'
+      '404':
+        description: Prediction not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/error.yaml#/ErrorResponse'
+
+/api/accounts/{accountId}/predictions/predict:
+  post:
+    operationId: predictBalance
+    tags: [ Predictions ]
+    parameters:
+      - $ref: '../components/accounts.yaml#/AccountIdParam'
+      - name: predictFor
+        in: query
+        description: Future timestamp to predict balance for
+        required: true
+        schema:
+          type: string
+          format: date-time
+      - name: predictFrom
+        in: query
+        description: Past timestamp to predict balance from
+        required: false
+        schema:
+          type: string
+          format: date-time
+    responses:
+      '200':
+        description: Balance prediction
+        content:
+          application/json:
+            schema:
+              $ref: '../components/predictions.yaml#/PredictionResponse'
+      '400':
+        description: Invalid request (e.g., past date provided)
+        content:
+          application/json:
+            schema:
+              $ref: '../components/error.yaml#/ErrorResponse'
+      '404':
+        description: Account not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/error.yaml#/ErrorResponse'
+

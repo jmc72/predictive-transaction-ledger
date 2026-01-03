@@ -1,0 +1,19 @@
+plugins {
+    id 'org.springframework.boot'
+    id 'org.openapi.generator'
+}
+
+ext {
+    serviceInputSpec = "$rootDir/openapi/api/accuracy-api.yaml"
+    serviceApiPackage = "com.jmc.rest.server.accuracy"
+    serviceDockerPort = "8083"
+}
+
+apply from: "${rootDir}/gradle/static-analysis.gradle"
+apply from: "${rootDir}/gradle/integration-test.gradle"
+apply from: "${rootDir}/gradle/openapi.gradle"
+apply from: "${rootDir}/gradle/docker-build.gradle"
+
+dependencies {
+    implementation 'org.apache.commons:commons-math3:3.6.1'
+}

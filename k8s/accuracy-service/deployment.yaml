@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: accuracy-service
+  namespace: ledger
+  labels:
+    app: accuracy-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: accuracy-service
+  template:
+    metadata:
+      labels:
+        app: accuracy-service
+    spec:
+      containers:
+        - name: accuracy-service
+          image: accuracy-service:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8083
+              name: http
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              valueFrom:
+                configMapKeyRef:
+                  name: ledger-config
+                  key: ACCURACY_SPRING_PROFILES_ACTIVE
+            - name: LEDGER_SERVICE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: ledger-config
+                  key: LEDGER_SERVICE_URL
+            - name: PREDICTION_SERVICE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: ledger-config
+                  key: PREDICTION_SERVICE_URL
+            - name: PREDICTION_TEST_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: ledger-config
+                  key: PREDICTION_TEST_MODE
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8083
+            initialDelaySeconds: 90
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8083
+            initialDelaySeconds: 60
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "500m"

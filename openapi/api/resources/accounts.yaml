@@ -1,0 +1,56 @@
+/api/accounts:
+  post:
+    tags: [ Accounts ]
+    operationId: createAccount
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/accounts.yaml#/AccountRequest'
+    responses:
+      '201':
+        description: Account created
+        content:
+          application/json:
+            schema:
+              $ref: '../components/accounts.yaml#/AccountResponse'
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: '../components/error.yaml#/ErrorResponse'
+
+  get:
+    operationId: listAccounts
+    tags: [ Accounts ]
+    responses:
+      '200':
+        description: List of accounts
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../components/accounts.yaml#/AccountResponse'
+
+/api/accounts/{accountId}:
+  get:
+    tags: [ Accounts ]
+    operationId: getAccount
+    parameters:
+      - $ref: '../components/accounts.yaml#/AccountIdParam'
+    responses:
+      '200':
+        description: Account details
+        content:
+          application/json:
+            schema:
+              $ref: '../components/accounts.yaml#/AccountResponse'
+      '404':
+        description: Account not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/error.yaml#/ErrorResponse'

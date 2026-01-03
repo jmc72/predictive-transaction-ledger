@@ -1,0 +1,25 @@
+/api/accounts/{accountId}/balance:
+  get:
+    operationId: getBalance
+    tags: [ Balances ]
+    parameters:
+      - $ref: '../components/accounts.yaml#/AccountIdParam'
+      - name: asOf
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+    responses:
+      '200':
+        description: Account balance
+        content:
+          application/json:
+            schema:
+              $ref: '../components/balances.yaml#/BalanceResponse'
+      '404':
+        description: Account not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/error.yaml#/ErrorResponse'

@@ -1,0 +1,17 @@
+openapi: 3.0.3
+info:
+  title: Prediction Service API
+  version: 0.0.1
+  description: Balance prediction service
+
+servers:
+  - url: http://localhost:8082
+    description: Local development
+
+paths:
+  /api/accounts/{accountId}/predictions/predict:
+    $ref: 'resources/predictions.yaml#/~1api~1accounts~1{accountId}~1predictions~1predict'
+  /api/accounts/{accountId}/predictions:
+    $ref: 'resources/predictions.yaml#/~1api~1accounts~1{accountId}~1predictions'
+  /api/accounts/{accountId}/predictions/{predictionId}:
+    $ref: 'resources/predictions.yaml#/~1api~1accounts~1{accountId}~1predictions~1{predictionId}'

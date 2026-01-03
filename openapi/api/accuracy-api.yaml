@@ -1,0 +1,15 @@
+openapi: 3.0.3
+info:
+  title: Accuracy Service API
+  version: 0.0.1
+  description: Prediction accuracy tracking service
+
+servers:
+  - url: http://localhost:8083
+    description: Local development
+
+paths:
+  /api/accounts/{accountId}/accuracy:
+    $ref: 'resources/accuracy.yaml#/~1api~1accounts~1{accountId}~1accuracy'
+  /api/accounts/{accountId}/accuracy/verify:
+    $ref: 'resources/accuracy.yaml#/~1api~1accounts~1{accountId}~1accuracy~1verify'

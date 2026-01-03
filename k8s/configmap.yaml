@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ledger-config
+  namespace: ledger
+data:
+  POSTGRES_DB: "ledger"
+
+  LEDGER_SERVICE_URL: "http://ledger-service:8081"
+  PREDICTION_SERVICE_URL: "http://prediction-service:8082"
+  ACCURACY_SERVICE_URL: "http://accuracy-service:8083"
+
+  PREDICTION_TEST_MODE: "true"
+
+  LEDGER_SPRING_PROFILES_ACTIVE: "k8s"
+  PREDICTION_SPRING_PROFILES_ACTIVE: "k8s"
+  ACCURACY_SPRING_PROFILES_ACTIVE: "k8s"
+  GATEWAY_SPRING_PROFILES_ACTIVE: "k8s"

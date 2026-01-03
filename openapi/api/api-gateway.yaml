@@ -1,0 +1,39 @@
+openapi: 3.0.3
+info:
+  title: Predictive Transaction Ledger API
+  description: |
+    A transaction ledger service that tracks account transactions and predicts future balances.
+    
+    Features:
+    - Create and manage accounts
+    - Record transactions with timestamps
+    - Query balance at any point in time (past, present, future)
+    - Predict future balances with confidence intervals
+    - Track prediction accuracy
+  version: 0.0.1
+  contact:
+    name: James McCullough
+    email: j.mccullough.home@gmail.com
+
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+
+paths:
+  /api/accounts:
+    $ref: 'resources/accounts.yaml#/~1api~1accounts'
+  /api/accounts/{accountId}:
+    $ref: 'resources/accounts.yaml#/~1api~1accounts~1{accountId}'
+  /api/accounts/{accountId}/transactions:
+    $ref: 'resources/transactions.yaml#/~1api~1accounts~1{accountId}~1transactions'
+  /api/accounts/{accountId}/balance:
+    $ref: 'resources/balances.yaml#/~1api~1accounts~1{accountId}~1balance'
+  /api/accounts/{accountId}/predictions/predict:
+    $ref: 'resources/predictions.yaml#/~1api~1accounts~1{accountId}~1predictions~1predict'
+  /api/accounts/{accountId}/predictions:
+    $ref: 'resources/predictions.yaml#/~1api~1accounts~1{accountId}~1predictions'
+  /api/accounts/{accountId}/accuracy:
+    $ref: 'resources/accuracy.yaml#/~1api~1accounts~1{accountId}~1accuracy'
+  /api/accounts/{accountId}/accuracy/verify:
+    $ref: 'resources/accuracy.yaml#/~1api~1accounts~1{accountId}~1accuracy~1verify'
+

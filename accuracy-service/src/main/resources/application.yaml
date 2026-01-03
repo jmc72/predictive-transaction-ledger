@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: accuracy-service
+
+  # Shares database with prediction service
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/ledger}
+    username: ${DATABASE_USERNAME:ledger_user}
+    password: ${DATABASE_PASSWORD:ledger_pass}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+  liquibase:
+    enabled: false  # Schema managed by prediction service
+
+server:
+  port: 8083
+
+services:
+  ledger:
+    url: ${LEDGER_SERVICE_URL:http://localhost:8081}
+  prediction:
+    url: ${PREDICTION_SERVICE_URL:http://localhost:8082}
+
+logging:
+  level:
+    com.jmc.accuracy: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+
+ledger-features:
+  prediction-test-mode: ${PREDICTION_TEST_MODE:false}

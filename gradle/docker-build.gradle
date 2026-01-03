@@ -1,0 +1,27 @@
+def serviceDockerTag = "${project.name}:latest"
+def dockerFile = "${rootDir}/docker/Dockerfile"
+def markerFile = "${buildDir}/docker/${project.name}-id.txt"
+
+tasks.register('buildDocker', Exec) {
+    dependsOn(bootJar)
+    inputs.file(bootJar.archiveFile)
+    inputs.file(dockerFile)
+    outputs.file(markerFile)
+
+    commandLine 'docker', 'build',
+            '-t', serviceDockerTag,
+            '--build-arg', "SERVICE_PORT=${project.ext.serviceDockerPort}",
+            '--build-arg', "JAR_FILE=${project.name}.jar",
+            '-f', dockerFile, '.'
+
+    doLast {
+        mkdir "${buildDir}/docker"
+        file(markerFile).text = "docker images $serviceDockerTag -q".execute().text
+    }
+}
+
+bootJar {
+    archiveFileName = "${project.name}.jar"
+}
+
+build.dependsOn buildDocker

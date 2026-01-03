@@ -1,0 +1,75 @@
+plugins {
+    id 'org.springframework.boot'
+    id 'org.openapi.generator'
+}
+
+ext {
+    serviceDockerPort = "8080"
+}
+
+apply from: "${rootDir}/gradle/static-analysis.gradle"
+apply from: "${rootDir}/gradle/docker-build.gradle"
+
+configurations.all {
+    resolutionStrategy {
+        force 'io.swagger.core.v3:swagger-annotations-jakarta:2.2.27'
+        force 'io.swagger.core.v3:swagger-core-jakarta:2.2.27'
+        force 'io.swagger.core.v3:swagger-models-jakarta:2.2.27'
+    }
+}
+
+dependencies {
+    implementation project(':common')
+    implementation project(':openapi:clients')
+    implementation project(':openapi:models')
+
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.14'
+
+    implementation 'io.swagger.core.v3:swagger-annotations-jakarta:2.2.27'
+    implementation 'io.swagger.core.v3:swagger-core-jakarta:2.2.27'
+    implementation 'io.swagger.core.v3:swagger-models-jakarta:2.2.27'
+}
+
+openApiGenerate {
+    generatorName = 'spring'
+    inputSpec = "$rootDir/openapi/api/api-gateway.yaml"
+    outputDir = "$buildDir/generated"
+    apiPackage = 'com.jmc.rest.server.gateway'
+    modelPackage = 'com.jmc.rest.model'
+
+    globalProperties = [
+            apis           : '',
+            models         : 'false',
+            supportingFiles: 'ApiUtil.java'
+    ]
+
+    configOptions = [
+            useSpringBoot3         : 'true',
+            useTags                : 'true',
+            delegatePattern        : 'true',
+            hideGenerationTimestamp: 'true',
+            documentationProvider  : 'springdoc',
+            generateBuilders       : 'true'
+    ]
+}
+
+springBoot {
+    mainClass = 'com.jmc.gateway.ApiGatewayApplication'
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir "$buildDir/generated/src/main/java"
+        }
+    }
+}
+
+compileJava.dependsOn tasks.openApiGenerate
+
+bootJar {
+    archiveFileName = 'api-gateway.jar'
+}

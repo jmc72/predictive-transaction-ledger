@@ -1,0 +1,29 @@
+scrape_configs:
+  - job_name: 'api-gateway'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 15s
+    static_configs:
+      - targets: ['api-gateway:8080']
+        labels:
+          application: "Ledger Service"     
+  - job_name: 'ledger-service'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 15s
+    static_configs:
+      - targets: ['ledger-service:8081']
+        labels:
+          application: "Ledger Service"     
+  - job_name: 'prediction-service'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 15s
+    static_configs:
+      - targets: ['prediction-service:8082']
+        labels:
+          application: "Ledger Service"     
+  - job_name: 'accuracy-service'
+    metrics_path: '/actuator/prometheus'
+    scrape_interval: 15s
+    static_configs:
+      - targets: ['accuracy-service:8083']
+        labels:
+          application: "Ledger Service"     

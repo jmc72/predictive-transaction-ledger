@@ -1,0 +1,64 @@
+/api/accounts/{accountId}/transactions:
+  post:
+    operationId: addTransaction
+    tags: [ Transactions ]
+    parameters:
+      - $ref: '../components/accounts.yaml#/AccountIdParam'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: '../components/transactions.yaml#/TransactionRequest'
+    responses:
+      '201':
+        description: Transaction added
+        content:
+          application/json:
+            schema:
+              $ref: '../components/transactions.yaml#/TransactionResponse'
+      '400':
+        description: Invalid request
+        content:
+          application/json:
+            schema:
+              $ref: '../components/error.yaml#/ErrorResponse'
+      '404':
+        description: Account not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/error.yaml#/ErrorResponse'
+
+  get:
+    operationId: getTransactions
+    tags: [ Transactions ]
+    parameters:
+      - $ref: '../components/accounts.yaml#/AccountIdParam'
+      - name: start
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+      - name: end
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date-time
+    responses:
+      '200':
+        description: List of transactions
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '../components/transactions.yaml#/TransactionResponse'
+      '404':
+        description: Account not found
+        content:
+          application/json:
+            schema:
+              $ref: '../components/error.yaml#/ErrorResponse'

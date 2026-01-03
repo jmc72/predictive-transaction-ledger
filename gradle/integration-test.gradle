@@ -1,0 +1,68 @@
+apply plugin: 'jacoco'
+
+sourceSets {
+    integrationTest {
+        java {
+            srcDir 'src/integrationTest/java'
+        }
+        resources {
+            srcDir 'src/integrationTest/resources'
+        }
+        compileClasspath += sourceSets.main.output + sourceSets.test.output
+        runtimeClasspath += sourceSets.main.output + sourceSets.test.output
+    }
+}
+
+configurations {
+    integrationTestImplementation.extendsFrom testImplementation
+    integrationTestRuntimeOnly.extendsFrom testRuntimeOnly
+}
+
+dependencies {
+    integrationTestImplementation 'org.springframework.boot:spring-boot-starter-test'
+    integrationTestImplementation project(':openapi:clients')
+    integrationTestRuntimeOnly 'com.h2database:h2'
+}
+
+tasks.register('integrationTest', Test) {
+    description = 'Runs integration tests.'
+    group = 'verification'
+
+    testClassesDirs = sourceSets.integrationTest.output.classesDirs
+    classpath = sourceSets.integrationTest.runtimeClasspath
+
+    shouldRunAfter test
+
+    reports {
+        html.outputLocation = layout.buildDirectory.dir('reports/integration-tests')
+    }
+
+    useJUnitPlatform()
+
+    testLogging {
+        events 'skipped', 'failed', 'passed'
+    }
+}
+
+check.dependsOn integrationTest
+
+test {
+    useJUnitPlatform()
+
+    reports {
+        html.outputLocation = layout.buildDirectory.dir('reports/tests')
+    }
+}
+
+jacoco {
+    toolVersion = "0.8.11"
+}
+
+jacocoTestReport {
+    dependsOn test, integrationTest
+    executionData test, integrationTest
+
+    reports {
+        html.required = true
+    }
+}

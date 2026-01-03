@@ -1,0 +1,126 @@
+PredictionResponse:
+  type: object
+  required:
+    - id
+    - accountId
+    - predictedFor
+    - predictedBalance
+    - predictedAt
+  properties:
+    id:
+      type: string
+      format: uuid
+    accountId:
+      type: string
+      format: uuid
+    predictedFor:
+      type: string
+      format: date-time
+      description: Future timestamp being predicted
+    predictedFrom:
+      type: string
+      format: date-time
+      description: Past timestamp transaction cutoff
+    predictedBalance:
+      type: number
+      format: float
+      description: Expected balance
+    predictedLow:
+      type: number
+      format: float
+      description: Lower bound of prediction range
+    predictedHigh:
+      type: number
+      format: float
+      description: Upper bound of prediction range
+    confidenceScore:
+      type: number
+      format: double
+      minimum: 0
+      maximum: 1
+      description: Confidence score (0-1)
+    predictionBasis:
+      type: string
+      description: Explanation of how prediction was calculated
+      example: "Based on 3 months historical data with 2 recurring patterns identified"
+    predictedAt:
+      type: string
+      format: date-time
+    actualBalance:
+      type: number
+      format: float
+      description: Actual balance (null until verified)
+    errorPercentage:
+      type: number
+      format: double
+      description: Error percentage (null until verified)
+    verifiedAt:
+      type: string
+      format: date-time
+      description: When actual balance was recorded (null until verified)
+
+PredictionRequest:
+  type: object
+  required:
+    - id
+    - accountId
+    - actualBalance
+    - errorPercentage
+    - verifiedAt
+  properties:
+    id:
+      type: string
+      format: uuid
+    accountId:
+      type: string
+      format: uuid
+    actualBalance:
+      type: number
+      format: float
+      description: Actual balance
+    errorPercentage:
+      type: number
+      format: double
+      description: Error percentage
+    verifiedAt:
+      type: string
+      format: date-time
+      description: When actual balance was recorded
+
+AccuracyResponse:
+  type: object
+  required:
+    - accountId
+    - totalPredictions
+    - verifiedPredictions
+  properties:
+    accountId:
+      type: string
+      format: uuid
+    totalPredictions:
+      type: integer
+      description: Total number of predictions made
+    verifiedPredictions:
+      type: integer
+      description: Number of predictions that have been verified
+    averageErrorPercentage:
+      type: number
+      format: double
+      description: Average error percentage across verified predictions
+    medianErrorPercentage:
+      type: number
+      format: double
+      description: Median error percentage
+    predictions:
+      type: array
+      items:
+        $ref: '#/PredictionResponse'
+
+PredictionIdParam:
+  name: predictionId
+  in: path
+  description: Prediction unique identifier
+  required: true
+  schema:
+    type: string
+    format: uuid

@@ -1,0 +1,22 @@
+BalanceResponse:
+  type: object
+  required:
+    - accountId
+    - asOf
+    - balance
+    - transactionCount
+  properties:
+    accountId:
+      type: string
+      format: uuid
+    asOf:
+      type: string
+      format: date-time
+      description: Timestamp the balance was calculated for
+    balance:
+      type: number
+      format: float
+      description: Account balance
+    transactionCount:
+      type: integer
+      description: Number of transactions included in balance calculation
